@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>小说阅读器 · 离线预览</title>
+<link rel="stylesheet" href="../style.css" />
+<style>
+  body {
+    margin: 0;
+    font-family: "PingFang SC", "Microsoft YaHei", system-ui, sans-serif;
+    background: #14151b;
+    color: #e8e8ee;
+  }
+  .mock-chat {
+    max-width: 760px;
+    margin: 0 auto;
+    padding: 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    min-height: 100vh;
+    box-sizing: border-box;
+  }
+  .mock-msg {
+    padding: 10px 12px;
+    border-radius: 10px;
+    line-height: 1.7;
+    white-space: pre-wrap;
+    font-size: 15px;
+  }
+  .mock-msg.user {
+    background: #2d3b57;
+    align-self: flex-end;
+    max-width: 85%;
+  }
+  .mock-msg.assistant {
+    background: #232530;
+    align-self: flex-start;
+    max-width: 85%;
+  }
+  .mock-log { display: flex; flex-direction: column; gap: 8px; }
+  .mock-input-row {
+    position: sticky;
+    bottom: 0;
+    display: flex;
+    gap: 8px;
+    padding: 10px 16px;
+    background: #14151b;
+    border-top: 1px solid #2a2c38;
+  }
+  #send_textarea {
+    flex: 1;
+    min-height: 48px;
+    max-height: 120px;
+    background: #1e2029;
+    border: 1px solid #2f3242;
+    border-radius: 10px;
+    color: inherit;
+    padding: 10px;
+    font: inherit;
+  }
+  #send_but {
+    border: none;
+    border-radius: 10px;
+    background: #3d5a8f;
+    color: #fff;
+    padding: 0 18px;
+    font: inherit;
+    cursor: pointer;
+  }
+  .hint {
+    color: #8d909c;
+    font-size: 13px;
+    line-height: 1.7;
+    padding: 8px 16px 0;
+    max-width: 760px;
+    margin: 0 auto;
+  }
+</style>
+</head>
+<body>
+  <p class="hint">
+    这是离线预览：模拟一个酒馆聊天区。点右下角 📖 打开阅读器，选 TXT 文件（可用同目录的
+    <code>sample-novel.txt</code>），长按正文选中一段，再点“续写选中”——文字会被送到下面的模拟输入框并被“发送”。
+  </p>
+  <div class="mock-chat">
+    <div class="mock-log" id="mock-log"></div>
+    <div class="mock-input-row">
+      <textarea id="send_textarea" placeholder="模拟酒馆聊天输入框"></textarea>
+      <button id="send_but" type="button">发送</button>
+    </div>
+  </div>
+
+  <script type="module">
+    import '../index.js';
+
+    const log = document.getElementById('mock-log');
+    const ta = document.getElementById('send_textarea');
+    document.getElementById('send_but').addEventListener('click', () => {
+      const text = ta.value.trim();
+      if (!text) return;
+      const el = document.createElement('div');
+      el.className = 'mock-msg user';
+      el.textContent = text;
+      log.appendChild(el);
+      ta.value = '';
+      const reply = document.createElement('div');
+      reply.className = 'mock-msg assistant';
+      reply.textContent = '（离线预览：真实环境里这里会出现 AI 的续写结果）';
+      log.appendChild(reply);
+    });
+  </script>
+</body>
+</html>

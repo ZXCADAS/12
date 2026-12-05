@@ -1,0 +1,13 @@
+{
+  "display_name": "小说阅读器 · 一键续写",
+  "loading_order": 10,
+  "js": "index.js",
+  "css": "style.css",
+  "author": "hp",
+  "version": "1.0.0",
+  "auto_update": false,
+  "minimum_client_version": "1.18.0",
+  "hooks": {
+    "clean": "cleanup"
+  }
+}
